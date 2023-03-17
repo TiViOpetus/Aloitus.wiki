@@ -4,7 +4,7 @@ Python ei suoraan sisällä päivämäärä-kellonaika tietotyyppejä. Ne saa k�
 ## Päivämäärän muodostaminen
 
 ```python
-import datetime # Pyhtonin sisäinen kirjasto aikamuotojen käsittelyyn
+import datetime # Pythonin sisäinen kirjasto aikamuotojen käsittelyyn
 
 # Päiväyksen muodostaminen
 year = 2023
