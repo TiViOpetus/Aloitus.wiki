@@ -64,3 +64,29 @@ Seuraavassa esimerkissä on käytetty `with`-rakennetta, joka huolehtii automaat
 with open('kuntoilijat.json', 'a') as file_to_use:
     json.dump(jumppari2, file_to_use)
 ```
+
+## Useamman sanakirjan tallennus JSON-tiedostoksi
+Sanakirjoista voi muodostaa listan. Listaa puolestaan voi käyttää pinona, josta saadaan ensimmäisenä sinne viimeeksi lisätty sanakirja. Luodaan rakenne esim. seuraavasti:
+
+```python
+# Luodaan tyhjä lista pinon perustaksi
+jumppari_lista = []
+
+# Määritellään Python-sanakirja
+jumppari = {'nimi': 'Erkki', 'Pituus': 171, 'Paino': 75.5}
+jumppari2 = {'nimi': 'Essi', 'Pituus': 165, 'Paino': 61.2}
+
+# Lisätään jumpparit listaan
+jumppari_lista.append(jumppari)
+jumppari_lista.append(jumppari2)
+
+# Avataan tiedosto kirjoitustilaan ja tallennetaan lista
+with open('kuntoilijat.json', 'w') as file_to_use:
+    json.dump(jumppari_lista, file_to_use)
+
+# Avataam tiestosto lukutilaan
+with open('kuntoilijat.json', 'r') as file_to_use:
+    read_data = json.load(file_to_use) # Luetaan lista
+    last_data = read_data.pop() # Poimitaan pinon viimeinen alkio
+    print(last_data)
+```
