@@ -84,7 +84,7 @@ jumppari_lista.append(jumppari2)
 with open('kuntoilijat.json', 'w') as file_to_use:
     json.dump(jumppari_lista, file_to_use)
 
-# Avataam tiestosto lukutilaan
+# Avataan tiedosto lukutilaan
 with open('kuntoilijat.json', 'r') as file_to_use:
     read_data = json.load(file_to_use) # Luetaan lista
     last_data = read_data.pop() # Poimitaan pinon viimeinen alkio
